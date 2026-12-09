@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Client - Quản lý Sinh viên</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Quản lý Sinh viên (REST API Client)</h1>
+
+    <!-- Form thêm sinh viên -->
+    <form id="studentForm" class="card">
+      <h3>Thêm sinh viên mới</h3>
+      <div class="form-grid">
+        <input type="text" id="name" placeholder="Họ và tên" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="text" id="class_name" placeholder="Lớp (VD: D23-TH04)" required>
+        <input type="number" id="gpa" placeholder="GPA (0 - 10)" step="0.1" min="0" max="10" required>
+      </div>
+      <button type="submit" class="btn-primary">Thêm sinh viên</button>
+    </form>
+
+    <!-- Nút tải danh sách & thông báo -->
+    <div class="toolbar">
+      <button id="btnLoad" class="btn-secondary">Tải danh sách</button>
+      <span id="statusMsg"></span>
+    </div>
+
+    <!-- Bảng hiển thị dữ liệu -->
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Họ và tên</th>
+          <th>Email</th>
+          <th>Lớp</th>
+          <th>GPA</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="studentTableBody">
+        <tr>
+          <td colspan="6" style="text-align: center;">Bấm "Tải danh sách" để gọi API</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
